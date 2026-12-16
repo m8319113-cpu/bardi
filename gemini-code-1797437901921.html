@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Барди — частная практика, свечи и расслабляющий массаж в Новороссийске</title>
+  <meta name="description" content="Барди, Новороссийск. Очно и дистанционно: диагностика по фото, энергетические сеансы, свечи под запрос, массаж с Рейки, доски Садху и разговор о питании и мыслях.">
+  <style>
+    :root {
+      --espresso-bg: #17120F;
+      --espresso-surface: #231B16;
+      --espresso-border: #3B2E26;
+      --espresso-text: #FBF6EE;
+      --espresso-muted: #CBB9A6;
+      --amber-glow: #E2A55A;
+      --amber-bright: #F2BE78;
+
+      --milk-bg: #F6F0E4;
+      --milk-warm: #EDE2CE;
+      --milk-surface: #FFFDF9;
+      --ink: #221B16;
+      --ink-muted: #5E5146;
+      --accent: #8F5B2B;
+      --accent-hover: #73471E;
+      --accent-soft: rgba(143, 91, 43, 0.10);
+      --accent-border: rgba(143, 91, 43, 0.28);
+      --border: #DFD0B8;
+      --border-soft: #ECE0CC;
+      --shadow: 0 12px 32px rgba(34, 27, 22, 0.05);
+      --shadow-lift: 0 18px 42px rgba(34, 27, 22, 0.09);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--milk-bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 108px;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* 1. Тёмный первый экран */
+    .hero-room {
+      background:
+        radial-gradient(circle at 78% 46%, rgba(235, 171, 88, 0.20), transparent 46%),
+        radial-gradient(circle at 16% 14%, rgba(143, 91, 43, 0.16), transparent 55%),
+        linear-gradient(180deg, #1A1411 0%, var(--espresso-bg) 100%);
+      color: var(--espresso-text);
+      padding: 24px 0 50px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--espresso-border);
+    }
+
+    @media (min-width: 768px) {
+      .hero-room {
+        padding: 32px 0 88px;
+      }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .topbar {
+        margin-bottom: 44px;
+      }
+    }
+
+    .brand-mark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--espresso-text);
+      letter-spacing: 0.01em;
+    }
+
+    .menu-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background-color: rgba(255, 253, 249, 0.07);
+      border: 1px solid rgba(242, 190, 120, 0.28);
+      color: var(--espresso-text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .menu-open-btn:hover {
+      background-color: rgba(242, 190, 120, 0.14);
+      border-color: var(--amber-bright);
+      color: var(--amber-bright);
+    }
+
+    .menu-open-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Боковое меню с информацией */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(15, 11, 9, 0.58);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--milk-surface);
+      color: var(--ink);
+      border-left: 1px solid var(--border);
+      box-shadow: -18px 0 48px rgba(23, 18, 15, 0.22);
+      padding: 24px 22px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .side-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .drawer-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .drawer-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .drawer-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background-color: var(--milk-bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .drawer-close-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: #FFFDF9;
+    }
+
+    .drawer-info-card {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background-color: var(--milk-bg);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .drawer-info-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .drawer-info-val {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .drawer-nav {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink);
+      background-color: transparent;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .drawer-nav-link:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .drawer-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-phone {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .drawer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .drawer-actions .btn {
+      padding: 11px 12px;
+      font-size: 14px;
+      border-radius: 12px;
+    }
+
+    .hero-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-layout {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        align-items: center;
+        gap: 48px;
+      }
+    }
+
+    .hero-place {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--amber-bright);
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: rgba(242, 190, 120, 0.10);
+      border: 1px solid rgba(242, 190, 120, 0.26);
+    }
+
+    .hero-place-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--amber-bright);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 48px;
+      line-height: 1.06;
+      font-weight: 700;
+      color: var(--espresso-text);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 64px;
+      }
+    }
+
+    .hero-copy {
+      font-size: 18.5px;
+      line-height: 1.72;
+      color: var(--espresso-text);
+      max-width: 530px;
+      margin-bottom: 12px;
+    }
+
+    .hero-subcopy {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--espresso-muted);
+      max-width: 510px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-light-accent {
+      background-color: var(--amber-glow);
+      color: #17120F;
+      box-shadow: 0 10px 26px rgba(226, 165, 90, 0.24);
+    }
+
+    .btn-light-accent:hover {
+      background-color: var(--amber-bright);
+    }
+
+    .btn-ghost-dark {
+      background-color: rgba(255, 253, 249, 0.06);
+      color: var(--espresso-text);
+      border-color: rgba(251, 246, 238, 0.22);
+    }
+
+    .btn-ghost-dark:hover {
+      background-color: rgba(255, 253, 249, 0.12);
+      border-color: rgba(242, 190, 120, 0.45);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFDF9;
+      box-shadow: 0 8px 20px rgba(143, 91, 43, 0.18);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--milk-surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: #FFFBF4;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Свеча на чистом CSS */
+    .candle-corner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 196px;
+      padding-top: 8px;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .candle-corner {
+        min-height: 320px;
+        padding-top: 24px;
+      }
+    }
+
+    .candle-aura {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 200, 116, 0.40) 0%, rgba(214, 142, 62, 0.14) 50%, rgba(23, 18, 15, 0) 75%);
+      filter: blur(8px);
+      animation: auraBreath 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @media (min-width: 768px) {
+      .candle-aura {
+        top: 12px;
+        width: 228px;
+        height: 228px;
+      }
+    }
+
+    .candle-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flame-wrap {
+      position: relative;
+      width: 34px;
+      height: 54px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      transform-origin: 50% 90%;
+      animation: flameFlicker 3.3s ease-in-out infinite;
+    }
+
+    .flame-outer {
+      width: 20px;
+      height: 44px;
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 78%, #FFF7D6 0%, #FFB84D 48%, #E07A22 86%, rgba(224, 122, 34, 0) 100%);
+      box-shadow: 0 0 26px 6px rgba(248, 178, 84, 0.45);
+    }
+
+    .flame-inner {
+      position: absolute;
+      bottom: 4px;
+      width: 8px;
+      height: 20px;
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      background: #FFFDF5;
+      opacity: 0.92;
+    }
+
+    .wick {
+      width: 2.5px;
+      height: 8px;
+      background-color: #2B211B;
+      border-radius: 2px;
+      margin-top: -1px;
+    }
+
+    .candle-wax {
+      width: 62px;
+      height: 102px;
+      border-radius: 8px 8px 12px 12px;
+      background: linear-gradient(90deg, #D9C3A3 0%, #F6E9D2 38%, #E8D3B2 76%, #C5AA84 100%);
+      box-shadow:
+        inset 0 8px 12px rgba(255, 236, 198, 0.72),
+        0 18px 28px rgba(0, 0, 0, 0.48);
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .candle-wax {
+        width: 66px;
+        height: 126px;
+      }
+    }
+
+    .candle-wax::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 11px;
+      width: 9px;
+      height: 28px;
+      border-radius: 0 0 8px 8px;
+      background: rgba(252, 245, 230, 0.85);
+    }
+
+    .candle-wax::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 14px;
+      width: 6px;
+      height: 17px;
+      border-radius: 0 0 6px 6px;
+      background: rgba(248, 238, 218, 0.75);
+    }
+
+    .candle-plate {
+      width: 112px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #5A4535 0%, #36281F 72%, #231914 100%);
+      margin-top: -4px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 768px) {
+      .candle-plate {
+        width: 118px;
+      }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: rotate(-1.5deg) scale(1, 1); }
+      25% { transform: rotate(2deg) scale(0.97, 1.04); }
+      55% { transform: rotate(-1deg) scale(1.02, 0.98); }
+      80% { transform: rotate(1.5deg) scale(0.98, 1.02); }
+    }
+
+    @keyframes auraBreath {
+      0%, 100% { opacity: 0.82; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.07); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flame-wrap, .candle-aura { animation: none; }
+    }
+
+    /* Молочные секции */
+    .milk-section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .milk-section {
+        padding: 84px 0;
+      }
+    }
+
+    .milk-section:first-of-type {
+      border-top: none;
+    }
+
+    .section-eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 1.22;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      h2 {
+        font-size: 36px;
+      }
+    }
+
+    .section-lead {
+      color: var(--ink-muted);
+      max-width: 650px;
+      margin-bottom: 34px;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    /* Блок 2: О подходе */
+    .approach-panel {
+      background-color: var(--milk-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 768px) {
+      .approach-panel {
+        padding: 40px 44px;
+      }
+    }
+
+    .approach-panel p {
+      font-size: 18px;
+      line-height: 1.8;
+      max-width: 700px;
+      margin-bottom: 18px;
+    }
+
+    .approach-panel p:last-of-type {
+      margin-bottom: 26px;
+    }
+
+    .approach-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    @media (min-width: 640px) {
+      .approach-notes {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 28px;
+      }
+    }
+
+    .note-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .note-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Блок 3: Направления */
+    .direction-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .direction-row {
+      background-color: var(--milk-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .direction-row:hover {
+      box-shadow: var(--shadow-lift);
+      border-color: #CEB896;
+    }
+
+    .direction-row.is-open {
+      border-color: var(--accent);
+    }
+
+    @media (min-width: 720px) {
+      .direction-row {
+        display: grid;
+        grid-template-columns: 270px 1fr;
+        gap: 32px;
+        align-items: start;
+        padding: 30px 34px;
+      }
+    }
+
+    .direction-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      line-height: 1.32;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .direction-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .direction-icon-box svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .direction-body {
+      color: var(--ink-muted);
+      font-size: 16.5px;
+      line-height: 1.75;
+      max-width: 600px;
+    }
+
+    .direction-summary {
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .direction-note {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .toggle-details {
+      margin-top: 14px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .toggle-details:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFDF9;
+    }
+
+    .toggle-details:active {
+      transform: scale(0.98);
+    }
+
+    .toggle-chevron {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.22s ease;
+    }
+
+    .direction-row.is-open .toggle-chevron {
+      transform: rotate(180deg);
+    }
+
+    .direction-more {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background-color: var(--milk-bg);
+      border: 1px solid var(--border-soft);
+      display: none;
+    }
+
+    .direction-row.is-open .direction-more {
+      display: block;
+    }
+
+    .direction-more p {
+      margin-bottom: 12px;
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+
+    .direction-more p:last-child {
+      margin-bottom: 0;
+    }
+
+    .direction-group-title {
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .direction-group-title:first-child {
+      margin-top: 0;
+    }
+
+    .direction-points {
+      list-style: none;
+      margin: 6px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: var(--ink-muted);
+      font-size: 15px;
+      line-height: 1.68;
+    }
+
+    .direction-points li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .direction-points li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Блок 4: С чем приходят */
+    .topics-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-bottom: 24px;
+    }
+
+    .topic-pill {
+      background-color: var(--milk-surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(34, 27, 22, 0.03);
+    }
+
+    .topics-after {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      max-width: 620px;
+    }
+
+    /* Блок 5: Как проходит работа */
+    .steps-flow {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .steps-flow {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .step-card {
+      background-color: var(--milk-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #FFFDF9;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .step-content p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    /* Блок 6: Контакты */
+    .contacts-box {
+      background: linear-gradient(155deg, var(--milk-surface) 0%, var(--milk-warm) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 768px) {
+      .contacts-box {
+        padding: 44px;
+      }
+    }
+
+    .contacts-sub {
+      color: var(--ink-muted);
+      font-size: 16.5px;
+      line-height: 1.72;
+      margin-bottom: 20px;
+      max-width: 620px;
+    }
+
+    .phone-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .phone-display {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    @media (min-width: 480px) {
+      .phone-display {
+        font-size: 33px;
+      }
+    }
+
+    .phone-display:hover {
+      color: var(--accent);
+    }
+
+    .copy-button {
+      background-color: var(--milk-surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .copy-button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: #FFFDF9;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .actions-row {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    }
+
+    .messenger-status {
+      margin-top: 16px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    /* Подвал */
+    footer {
+      padding: 30px 0 42px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      line-height: 1.68;
+    }
+
+    /* Продуманная закреплённая нижняя панель на телефоне */
+    .bottom-dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      z-index: 35;
+      background: linear-gradient(180deg, rgba(35, 27, 22, 0.97) 0%, rgba(23, 18, 15, 0.98) 100%);
+      border: 1px solid rgba(242, 190, 120, 0.26);
+      border-radius: 22px;
+      padding: 7px;
+      margin-bottom: env(safe-area-inset-bottom);
+      display: grid;
+      grid-template-columns: 1.32fr 1fr 1fr 1fr;
+      gap: 6px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 14px 34px rgba(15, 11, 9, 0.28);
+    }
+
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 52px;
+      padding: 6px 4px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease, color 0.18s ease;
+    }
+
+    .dock-item:active {
+      transform: scale(0.97);
+    }
+
+    .dock-item svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .dock-call {
+      background-color: var(--amber-glow);
+      color: #17120F;
+      box-shadow: 0 4px 14px rgba(226, 165, 90, 0.22);
+    }
+
+    .dock-call:hover {
+      background-color: var(--amber-bright);
+    }
+
+    .dock-channel {
+      background-color: rgba(255, 253, 249, 0.06);
+      border-color: rgba(251, 246, 238, 0.12);
+      color: var(--espresso-text);
+    }
+
+    .dock-channel:hover {
+      background-color: rgba(242, 190, 120, 0.14);
+      border-color: rgba(242, 190, 120, 0.36);
+      color: var(--amber-bright);
+    }
+
+    @media (min-width: 768px) {
+      .bottom-dock {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Боковое меню с информацией и навигацией -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="Меню и информация о практике" aria-hidden="true">
+    <div>
+      <div class="drawer-head">
+        <div>
+          <p class="drawer-eyebrow">Справка и навигация</p>
+          <h2 class="drawer-title">Барди</h2>
+        </div>
+        <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="Закрыть меню">&times;</button>
+      </div>
+
+      <div class="drawer-info-card">
+        <div class="drawer-info-row">
+          <span class="drawer-info-label">Город и формат</span>
+          <span class="drawer-info-val">Новороссийск · очно и дистанционно</span>
+        </div>
+        <div class="drawer-info-row">
+          <span class="drawer-info-label">Как начинаем</span>
+          <span class="drawer-info-val">Спокойный разбор по фото или выбор формата под состояние</span>
+        </div>
+        <div class="drawer-info-row">
+          <span class="drawer-info-label">Принцип работы</span>
+          <span class="drawer-info-val">Прямо, бережно, без запугивания и гаданий на судьбу</span>
+        </div>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Разделы страницы">
+        <a href="#approach" class="drawer-nav-link js-drawer-link">
+          <span>О подходе</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="#directions" class="drawer-nav-link js-drawer-link">
+          <span>Направления</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="#topics" class="drawer-nav-link js-drawer-link">
+          <span>С чем приходят</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="#process" class="drawer-nav-link js-drawer-link">
+          <span>Как проходит работа</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="#contacts" class="drawer-nav-link js-drawer-link">
+          <span>Контакты</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="drawer-footer">
+      <a href="tel:+79236333921" class="drawer-phone">+7 923 633-39-21</a>
+      <div class="drawer-actions">
+        <a href="tel:+79236333921" class="btn btn-primary">Позвонить</a>
+        <button type="button" class="btn btn-secondary js-max-trigger">Скопировать для MAX</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 1. Первый экран -->
+  <header class="hero-room">
+    <div class="container">
+      <div class="topbar">
+        <a href="#" class="brand-mark">Барди</a>
+        <button type="button" class="menu-open-btn" id="openDrawerBtn" aria-expanded="false" aria-controls="sideDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+          <span>Инфо и разделы</span>
+        </button>
+      </div>
+
+      <div class="hero-layout">
+        <div>
+          <div class="hero-place">
+            <span class="hero-place-dot" aria-hidden="true"></span>
+            <span>Новороссийск · очно и дистанционно</span>
+          </div>
+          <h1>Барди</h1>
+          <p class="hero-copy">
+            Тихая частная практика: свет, энергия, фото, свечи и расслабляющий массаж. Помогаю спокойно выдохнуть, отпустить лишнее напряжение и вернуть внутреннюю опору.
+          </p>
+          <p class="hero-subcopy">
+            Без спешки, громких обещаний и давления — только честный взгляд на ситуацию и бережная работа по вашему состоянию.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:+79236333921" class="btn btn-light-accent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>Позвонить</span>
+            </a>
+            <a href="#directions" class="btn btn-ghost-dark">
+              <span>Направления</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="candle-corner" aria-hidden="true">
+          <div class="candle-aura"></div>
+          <div class="candle-stage">
+            <div class="flame-wrap">
+              <div class="flame-outer"></div>
+              <div class="flame-inner"></div>
+            </div>
+            <div class="wick"></div>
+            <div class="candle-wax"></div>
+            <div class="candle-plate"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. О подходе -->
+    <section class="milk-section" id="approach">
+      <div class="container">
+        <p class="section-eyebrow">О практике</p>
+        <h2>О подходе</h2>
+        <div class="approach-panel">
+          <p>
+            За спиной — многолетняя практика, обряды и ритуалы. В работе опираюсь на свет, энергию, фото и свечи, а при личной встрече в Новороссийске провожу глубокий расслабляющий массаж.
+          </p>
+          <p>
+            Не пугаю, не гадаю на судьбу и не лезу туда, куда не нужно. Важнее прямой честный разговор, уважение к вашим границам и вдумчивая работа без суеты.
+          </p>
+          <p>
+            Каждое слово несёт свой смысл и вес — поэтому говорю прямо, просто и по делу, чтобы человек чувствовал ясность и спокойствие с первой минуты.
+          </p>
+          <div class="approach-notes">
+            <span class="note-item"><span class="note-dot"></span>Без гаданий и запугивания</span>
+            <span class="note-item"><span class="note-dot"></span>Без вмешательства в судьбу</span>
+            <span class="note-item"><span class="note-dot"></span>Прямота, тепло и качество без спешки</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Направления -->
+    <section class="milk-section" id="directions">
+      <div class="container">
+        <p class="section-eyebrow">Форматы работы</p>
+        <h2>Направления</h2>
+        <p class="section-lead">
+          Нажмите кнопку <strong>«Подробнее»</strong> на нужном направлении, чтобы открыть полный разбор и список задач.
+        </p>
+
+        <div class="direction-list">
+          <article class="direction-row">
+            <h3 class="direction-name">
+              <span class="direction-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                </svg>
+              </span>
+              <span>Диагностика по фото</span>
+            </h3>
+            <div class="direction-body">
+              <p class="direction-summary">
+                Смотрю текущее состояние по фотографии, причины застоя в делах и скрытые воздействия.
+              </p>
+              <p class="direction-note">
+                Помогает трезво увидеть, где уходит ресурс и с чего лучше начать восстановление.
+              </p>
+              <button type="button" class="toggle-details" aria-expanded="false">
+                <span class="toggle-label">Подробнее: что именно смотрю</span>
+                <svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="direction-more">
+                <ul class="direction-points">
+                  <li>Наличие негатива: сглазы, порчи, проклятия, крадники</li>
+                  <li>Воздействия на личную жизнь и отношения: привороты, отвороты, рассорки, остуды</li>
+                  <li>Закрытие дорог, блоки на финансовом канале и в делах</li>
+                  <li>Родовой негатив и старые энергетические привязки</li>
+                  <li>Состояние защиты и причины сильного упадка сил</li>
+                  <li>Перспективы ситуации и спокойные шаги к её решению</li>
+                </ul>
+                <p>
+                  Для записи пришлите свежее фото в сообщения и коротко напишите, что сейчас отнимает силы.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="direction-row">
+            <h3 class="direction-name">
+              <span class="direction-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c2.5 3.5 5 6.2 5 9.5a5 5 0 0 1-10 0C7 9.2 9.5 6.5 12 3z"/>
+                </svg>
+              </span>
+              <span>Энергетические сеансы и очищение</span>
+            </h3>
+            <div class="direction-body">
+              <p class="direction-summary">
+                Глубокие сеансы и очищение от порчи и тяжёлого влияния — для восстановления сил, спокойствия и внутреннего равновесия.
+              </p>
+              <p class="direction-note">
+                Подходит, когда внутри накопилась тяжесть, трудно собрать мысли и хочется вернуть ровное состояние.
+              </p>
+              <button type="button" class="toggle-details" aria-expanded="false">
+                <span class="toggle-label">Подробнее о сеансах</span>
+                <svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="direction-more">
+                <ul class="direction-points">
+                  <li>Восполнение жизненной энергии и снятие глубокого внутреннего напряжения</li>
+                  <li>Гармонизация эмоционального и физического состояния, возвращение спокойствия</li>
+                  <li>Очищение от порчи, чужого влияния и накопившегося тяжёлого фона</li>
+                  <li>Внимание к нужной сфере: финансы, отношения, здоровье, состояние или цели</li>
+                  <li>Очно в Новороссийске — при личной встрече в тихой обстановке</li>
+                  <li>Дистанционно по фото — в привычной, комфортной обстановке дома</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="direction-row">
+            <h3 class="direction-name">
+              <span class="direction-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2c1.2 1.8 2 3.1 2 4.3a2 2 0 1 1-4 0C10 5.1 10.8 3.8 12 2z"/>
+                  <rect x="9" y="10" width="6" height="11" rx="1.5"/>
+                </svg>
+              </span>
+              <span>Свечи под запрос</span>
+            </h3>
+            <div class="direction-body">
+              <p class="direction-summary">
+                Работа с огнём под ваш запрос: заряжаю свечу с ясным намерением и подробно подсказываю, как спокойно прожечь её дома.
+              </p>
+              <p class="direction-note">
+                Мягкая домашняя поддержка, когда важно навести порядок в мыслях, доме или текущем деле.
+              </p>
+              <button type="button" class="toggle-details" aria-expanded="false">
+                <span class="toggle-label">Подробнее: с какими запросами работают</span>
+                <svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="direction-more">
+                <p>
+                  Когда свеча заряжена с ясным намерением, она помогает поддержать перемены в жизни и сохранить внутренний настрой.
+                </p>
+                <p class="direction-group-title">Очищение и защита</p>
+                <ul class="direction-points">
+                  <li>Снять накопившийся негатив, стресс, усталость и тяжёлую голову после общения с людьми</li>
+                  <li>Почистить атмосферу дома или рабочего места после ссор, болезней или переезда</li>
+                  <li>Поставить мягкую защиту от зависти, сглаза и чужого влияния</li>
+                  <li>Восстановить силы и вернуть внутреннее спокойствие</li>
+                </ul>
+                <p class="direction-group-title">Деньги, работа и дела</p>
+                <ul class="direction-points">
+                  <li>Поддержать финансовый поток и убрать внутренние блоки на деньги</li>
+                  <li>Привлечь клиентов, удачные сделки и новые возможности для заработка</li>
+                  <li>Найти работу по душе или получить повышение</li>
+                  <li>Наполниться энергией для старта нового дела</li>
+                </ul>
+                <p class="direction-group-title">Отношения и любовь</p>
+                <ul class="direction-points">
+                  <li>Наладить гармонию в паре, убрать недопонимание и вернуть тепло</li>
+                  <li>Привлечь в жизнь подходящего человека для серьёзных отношений</li>
+                  <li>Раскрыть женственность, уверенность в себе и внутреннюю опору</li>
+                  <li>Отпустить старые обиды и тяжёлые привязки из прошлого</li>
+                </ul>
+                <p class="direction-group-title">Желания и цели</p>
+                <ul class="direction-points">
+                  <li>Поддержать исполнение конкретного заветного желания</li>
+                  <li>Сдвинуть с мёртвой точки застоявшееся дело</li>
+                  <li>Привлечь удачу перед важным событием — переговорами, сделкой, экзаменом или судом</li>
+                </ul>
+                <p>
+                  Если вашего варианта нет в списке — напишите, опишите ситуацию, и мы подберём свечу и намерение под вас.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="direction-row">
+            <h3 class="direction-name">
+              <span class="direction-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15c2.5-2 5.5-2 8 0s5.5 2 8 0"/>
+                  <path d="M4 10c2.5-2 5.5-2 8 0s5.5 2 8 0"/>
+                </svg>
+              </span>
+              <span>Расслабляющий массаж с Рейки и доски Садху</span>
+            </h3>
+            <div class="direction-body">
+              <p class="direction-summary">
+                Сеанс глубокого восстановления для тела и состояния: мягкий массаж снимает мышечные зажимы, а энергия Рейки успокаивает ум и возвращает опору.
+              </p>
+              <button type="button" class="toggle-details" aria-expanded="false">
+                <span class="toggle-label">Подробнее: что входит в сеанс</span>
+                <svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="direction-more">
+                <p>
+                  В подарок к сеансу — бережная постановка на гвозди (доски Садху). Провожу практику с нуля без страха, стресса и резкой боли, чтобы сбросить остатки внутреннего напряжения и почувствовать тепло и прилив сил.
+                </p>
+                <p>
+                  Напишите в сообщения, чтобы выбрать спокойное время для отдыха и перезагрузки.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="direction-row">
+            <h3 class="direction-name">
+              <span class="direction-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20c4.5-2.5 7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 2.5 8.5 7 11z"/>
+                </svg>
+              </span>
+              <span>Питание и осознанное мышление</span>
+            </h3>
+            <div class="direction-body">
+              <p class="direction-summary">
+                Спокойные консультации по здоровому питанию и мышлению — чтобы закрепить ровное состояние в обычной жизни без жёстких диет и лишнего давления на себя.
+              </p>
+              <p class="direction-note">
+                Помогают выстроить понятные привычки и внимательное отношение к себе каждый день.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. С чем приходят -->
+    <section class="milk-section" id="topics">
+      <div class="container">
+        <p class="section-eyebrow">Частые запросы</p>
+        <h2>С чем приходят</h2>
+        <p class="section-lead">
+          Чаще всего обращаются, когда внутри копится тяжесть, усталость или напряжение и хочется спокойно разобраться, что происходит.
+        </p>
+
+        <div class="topics-flow">
+          <span class="topic-pill">Усталость</span>
+          <span class="topic-pill">Стресс</span>
+          <span class="topic-pill">Здоровье</span>
+          <span class="topic-pill">Отношения</span>
+          <span class="topic-pill">Тревога</span>
+          <span class="topic-pill">Тяжёлый сон</span>
+          <span class="topic-pill">Личная жизнь</span>
+          <span class="topic-pill">Финансы</span>
+          <span class="topic-pill">Страхи</span>
+          <span class="topic-pill">Ощущение тупика</span>
+        </div>
+
+        <p class="topics-after">
+          Если у вас другой запрос или просто хочется поговорить без спешки — напишите или позвоните, спокойно обсудим.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Как проходит работа -->
+    <section class="milk-section" id="process">
+      <div class="container">
+        <p class="section-eyebrow">Порядок встречи</p>
+        <h2>Как проходит работа</h2>
+        <p class="section-lead">
+          Четыре понятных шага — без суеты, лишнего шума и трудных правил.
+        </p>
+
+        <ol class="steps-flow">
+          <li class="step-card">
+            <span class="step-badge">1</span>
+            <div class="step-content">
+              <h3>Связываемся</h3>
+              <p>Вы пишете или звоните, коротко рассказываете о ситуации и выбираете удобный формат — очно в Новороссийске или дистанционно.</p>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge">2</span>
+            <div class="step-content">
+              <h3>Смотрим по фото</h3>
+              <p>Провожу диагностику по фото, честно говорю, что вижу, и подсказываю, с чего разумнее начать без лишних шагов.</p>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge">3</span>
+            <div class="step-content">
+              <h3>Согласуем формат</h3>
+              <p>Подбираем подходящую работу: энергетический сеанс, очищение, свечи под запрос, массаж с Рейки и досками Садху или разговор о питании и мыслях.</p>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge">4</span>
+            <div class="step-content">
+              <h3>Проводим практику</h3>
+              <p>Работаем в спокойном темпе, и я остаюсь на связи по вашим ощущениям после встречи или сеанса.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Контакты -->
+    <section class="milk-section" id="contacts">
+      <div class="container">
+        <div class="contacts-box">
+          <p class="section-eyebrow">Связь и запись</p>
+          <h2>Контакты</h2>
+          <p class="contacts-sub">
+            Новороссийск · очно и дистанционно. Выберите удобный способ связи: позвоните или напишите в MAX, Telegram или WhatsApp.
+          </p>
+
+          <div class="phone-line">
+            <a href="tel:+79236333921" class="phone-display">+7 923 633-39-21</a>
+            <button type="button" class="copy-button" id="copyNumberBtn">Скопировать номер</button>
+          </div>
+
+          <div class="actions-row">
+            <a href="tel:+79236333921" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>Позвонить</span>
+            </a>
+            <button type="button" class="btn btn-secondary js-max-trigger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>MAX</span>
+            </button>
+            <a href="https://t.me/+79236333921" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2L11 13"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+              </svg>
+              <span>Telegram</span>
+            </a>
+            <a href="https://wa.me/79236333921" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+
+          <p class="messenger-status" id="messengerHintBox" aria-live="polite">
+            Номер для связи в MAX, Telegram и WhatsApp: +7 923 633-39-21. Нажмите «MAX», чтобы скопировать номер.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Услуги не являются медицинскими и не заменяют обращение к врачу. Результат индивидуален и не гарантируется.</p>
+    </div>
+  </footer>
+
+  <!-- Продуманная закреплённая нижняя панель на телефоне -->
+  <div class="bottom-dock" aria-label="Быстрые кнопки связи">
+    <a href="tel:+79236333921" class="dock-item dock-call">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Позвонить</span>
+    </a>
+    <button type="button" class="dock-item dock-channel js-max-trigger">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>MAX</span>
+    </button>
+    <a href="https://t.me/+79236333921" target="_blank" rel="noopener noreferrer" class="dock-item dock-channel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 2L11 13"/>
+        <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+      </svg>
+      <span>Telegram</span>
+    </a>
+    <a href="https://wa.me/79236333921" target="_blank" rel="noopener noreferrer" class="dock-item dock-channel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var phone = '+79236333921';
+      var copyBtn = document.getElementById('copyNumberBtn');
+      var maxTriggers = document.querySelectorAll('.js-max-trigger');
+      var messengerHintBox = document.getElementById('messengerHintBox');
+      var toggles = document.querySelectorAll('.toggle-details');
+
+      var openDrawerBtn = document.getElementById('openDrawerBtn');
+      var closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      var sideDrawer = document.getElementById('sideDrawer');
+      var drawerBackdrop = document.getElementById('drawerBackdrop');
+      var drawerLinks = document.querySelectorAll('.js-drawer-link');
+
+      function setDrawerOpen(isOpen) {
+        if (!sideDrawer || !drawerBackdrop) return;
+        sideDrawer.classList.toggle('is-open', isOpen);
+        drawerBackdrop.classList.toggle('is-open', isOpen);
+        sideDrawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        drawerBackdrop.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        if (openDrawerBtn) {
+          openDrawerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+
+      if (openDrawerBtn) {
+        openDrawerBtn.addEventListener('click', function () {
+          setDrawerOpen(true);
+        });
+      }
+
+      if (closeDrawerBtn) {
+        closeDrawerBtn.addEventListener('click', function () {
+          setDrawerOpen(false);
+        });
+      }
+
+      if (drawerBackdrop) {
+        drawerBackdrop.addEventListener('click', function () {
+          setDrawerOpen(false);
+        });
+      }
+
+      drawerLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setDrawerOpen(false);
+        });
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && sideDrawer && sideDrawer.classList.contains('is-open')) {
+          setDrawerOpen(false);
+        }
+      });
+
+      function copyPhone(onCopied) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(phone).then(onCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+
+        function fallbackCopy() {
+          var input = document.createElement('input');
+          input.value = phone;
+          document.body.appendChild(input);
+          input.select();
+          try {
+            document.execCommand('copy');
+            onCopied();
+          } catch (err) {}
+          document.body.removeChild(input);
+        }
+      }
+
+      if (copyBtn) {
+        var defaultCopyLabel = copyBtn.textContent;
+        copyBtn.addEventListener('click', function () {
+          copyPhone(function () {
+            copyBtn.textContent = 'Номер скопирован';
+            setTimeout(function () {
+              copyBtn.textContent = defaultCopyLabel;
+            }, 2200);
+          });
+        });
+      }
+
+      maxTriggers.forEach(function (btn) {
+        var labelEl = btn.querySelector('span');
+        var initialLabel = labelEl ? labelEl.textContent : btn.textContent;
+
+        btn.addEventListener('click', function () {
+          copyPhone(function () {
+            if (labelEl) {
+              labelEl.textContent = 'Скопировано';
+            }
+            if (messengerHintBox) {
+              messengerHintBox.textContent = 'Номер +7 923 633-39-21 скопирован — откройте MAX и напишите по этому номеру.';
+            }
+            setTimeout(function () {
+              if (labelEl) {
+                labelEl.textContent = initialLabel;
+              }
+            }, 2400);
+          });
+        });
+      });
+
+      toggles.forEach(function (btn) {
+        var labelEl = btn.querySelector('.toggle-label');
+        var closedLabel = labelEl ? labelEl.textContent : btn.textContent;
+        var row = btn.closest('.direction-row');
+
+        btn.addEventListener('click', function () {
+          if (!row) return;
+          var expanded = row.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+          if (labelEl) {
+            labelEl.textContent = expanded ? 'Свернуть подробности' : closedLabel;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
